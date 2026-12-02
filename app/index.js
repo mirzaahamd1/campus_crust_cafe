@@ -1,5 +1,6 @@
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import MenuCard from '../components/MenuCard';
 
 const MENU_ITEMS = [
   {
@@ -34,10 +35,7 @@ const MENU_ITEMS = [
 
 export default function HomeScreen() {
   const renderMenuItem = ({ item }) => (
-    <View style={styles.menuRow}>
-      <Text style={styles.itemName}>{item.name}</Text>
-      <Text style={styles.itemPrice}>Rs. {item.price}</Text>
-    </View>
+    <MenuCard name={item.name} price={item.price} details={item.details} />
   );
 
   return (
@@ -47,8 +45,10 @@ export default function HomeScreen() {
         keyExtractor={(item) => item.id}
         renderItem={renderMenuItem}
         contentContainerStyle={styles.listContent}
+        showsVerticalScrollIndicator={false}
         ListHeaderComponent={
           <View style={styles.header}>
+            <Text style={styles.eyebrow}>FRESH FOOD, FAIR PRICES</Text>
             <Text style={styles.cafeName}>Campus Crust Cafe</Text>
             <Text style={styles.menuCount}>
               {MENU_ITEMS.length} items on the menu
@@ -56,7 +56,10 @@ export default function HomeScreen() {
           </View>
         }
         ListEmptyComponent={
-          <Text style={styles.emptyText}>No items found</Text>
+          <View style={styles.emptyBox}>
+            <Text style={styles.emptyText}>No items found</Text>
+            <Text style={styles.emptyHint}>Please check the menu again later.</Text>
+          </View>
         }
       />
     </SafeAreaView>
@@ -77,6 +80,14 @@ const styles = StyleSheet.create({
   },
   header: {
     marginBottom: 20,
+    paddingTop: 8,
+  },
+  eyebrow: {
+    color: '#b3542c',
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 1.4,
+    marginBottom: 6,
   },
   cafeName: {
     color: '#173f35',
@@ -88,29 +99,24 @@ const styles = StyleSheet.create({
     color: '#5f6b67',
     fontSize: 16,
   },
-  menuRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    gap: 16,
-    paddingVertical: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: '#d9ddd9',
-  },
-  itemName: {
-    flex: 1,
-    color: '#202925',
-    fontSize: 17,
-    fontWeight: '600',
-  },
-  itemPrice: {
-    color: '#173f35',
-    fontSize: 17,
-    fontWeight: '700',
+  emptyBox: {
+    alignItems: 'center',
+    paddingVertical: 36,
+    paddingHorizontal: 20,
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: '#b8c0bb',
+    borderRadius: 14,
   },
   emptyText: {
-    paddingVertical: 32,
-    color: '#5f6b67',
-    fontSize: 17,
+    color: '#42504a',
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  emptyHint: {
+    marginTop: 6,
+    color: '#738079',
+    fontSize: 14,
     textAlign: 'center',
   },
 });
