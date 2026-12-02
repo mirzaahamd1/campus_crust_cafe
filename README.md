@@ -13,14 +13,16 @@ npx expo start
 
 Press `a` for Android, `i` for iOS, or `w` for web. The menu screen is `app/index.js`; the reusable card is `components/MenuCard.js`.
 
+See `SUBMISSION.md` for the GitHub/hard-copy checklist, `VIVA-NOTES.md` for a short code explanation, and `screenshots/README.md` for the captured output states.
+
 ## Part B: Where Should the Cafe Keep Its Data?
 
 ### Q4. Know Your Databases
 
-| Requirement | AsyncStorage (local)<br>[Official documentation](https://react-native-async-storage.github.io/async-storage/docs/usage/) | Expo SQLite (local)<br>[Official documentation](https://docs.expo.dev/versions/latest/sdk/sqlite/) | Supabase (cloud)<br>[Official documentation](https://supabase.com/docs/guides/database/overview) | Cloud Firestore (cloud)<br>[Official documentation](https://firebase.google.com/docs/firestore) |
+| Requirement | AsyncStorage (local)<br>[Official documentation](https://github.com/react-native-async-storage/async-storage#readme) | Expo SQLite (local)<br>[Official documentation](https://docs.expo.dev/versions/latest/sdk/sqlite/) | Supabase (cloud)<br>[Official documentation](https://supabase.com/docs/guides/database/overview) | Cloud Firestore (cloud)<br>[Official documentation](https://firebase.google.com/docs/firestore) |
 |---|---|---|---|---|
 | Storage structure | Persistent key-value string storage | Relational tables using SQL queries | Relational Postgres tables and rows | Document collections with nested objects |
-| Type of data it handles best | Small preferences, flags, tokens | Structured records needing local queries | Structured shared business records | Flexible documents with nested data |
+| Type of data it handles best | Small preferences, flags, identifiers | Structured records needing local queries | Structured shared business records | Flexible documents with nested data |
 | Offline support | Fully available on-device offline | Fully available on-device offline | Requires manual offline caching | Built-in offline cache and sync |
 | Ideal use case | Favourites, settings, saved sessions | Offline menus and carts | Shared orders and administration | Realtime multi-device order updates |
 | Scalability | One device; small datasets | One device; larger datasets | Compute upgrades and read replicas | Automatic large-scale cloud replication |
