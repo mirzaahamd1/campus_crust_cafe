@@ -1,4 +1,5 @@
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import MenuCard from '../components/MenuCard';
 
@@ -34,8 +35,26 @@ const MENU_ITEMS = [
 ];
 
 export default function HomeScreen() {
+  const [itemCount, setItemCount] = useState(0);
+  const [total, setTotal] = useState(0);
+
+  const handleAddToOrder = (item) => {
+    setItemCount((currentCount) => currentCount + 1);
+    setTotal((currentTotal) => currentTotal + item.price);
+  };
+
+  const handleClear = () => {
+    setItemCount(0);
+    setTotal(0);
+  };
+
   const renderMenuItem = ({ item }) => (
-    <MenuCard name={item.name} price={item.price} details={item.details} />
+    <MenuCard
+      name={item.name}
+      price={item.price}
+      details={item.details}
+      onPress={() => handleAddToOrder(item)}
+    />
   );
 
   return (
@@ -59,6 +78,25 @@ export default function HomeScreen() {
           <View style={styles.emptyBox}>
             <Text style={styles.emptyText}>No items found</Text>
             <Text style={styles.emptyHint}>Please check the menu again later.</Text>
+          </View>
+        }
+        ListFooterComponent={
+          <View style={styles.orderSummary}>
+            <Text style={styles.summaryHeading}>Your Order</Text>
+            <View style={styles.summaryRow}>
+              <Text style={styles.summaryText}>Items: {itemCount}</Text>
+              <Text style={styles.summaryText}>Total: Rs. {total}</Text>
+            </View>
+            <Pressable
+              accessibilityRole="button"
+              onPress={handleClear}
+              style={({ pressed }) => [
+                styles.clearButton,
+                pressed && styles.clearButtonPressed,
+              ]}
+            >
+              <Text style={styles.clearButtonText}>Clear Order</Text>
+            </Pressable>
           </View>
         }
       />
@@ -118,5 +156,43 @@ const styles = StyleSheet.create({
     color: '#738079',
     fontSize: 14,
     textAlign: 'center',
+  },
+  orderSummary: {
+    marginTop: 12,
+    padding: 20,
+    backgroundColor: '#173f35',
+    borderRadius: 16,
+  },
+  summaryHeading: {
+    color: '#ffffff',
+    fontSize: 21,
+    fontWeight: '800',
+    marginBottom: 12,
+  },
+  summaryRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 12,
+    marginBottom: 16,
+  },
+  summaryText: {
+    color: '#ffffff',
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  clearButton: {
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 18,
+    backgroundColor: '#ffffff',
+    borderRadius: 10,
+  },
+  clearButtonPressed: {
+    backgroundColor: '#dce9e4',
+  },
+  clearButtonText: {
+    color: '#173f35',
+    fontSize: 16,
+    fontWeight: '800',
   },
 });
