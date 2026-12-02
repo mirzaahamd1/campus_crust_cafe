@@ -48,14 +48,20 @@ export default function HomeScreen() {
     setTotal(0);
   };
 
-  const renderMenuItem = ({ item }) => (
-    <MenuCard
-      name={item.name}
-      price={item.price}
-      details={item.details}
-      onPress={() => handleAddToOrder(item)}
-    />
-  );
+  const renderMenuItem = ({ item }) => {
+    const handleItemPress = () => {
+      handleAddToOrder(item);
+    };
+
+    return (
+      <MenuCard
+        name={item.name}
+        price={item.price}
+        details={item.details}
+        onPress={handleItemPress}
+      />
+    );
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>

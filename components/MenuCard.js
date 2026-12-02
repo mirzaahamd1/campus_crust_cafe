@@ -1,11 +1,17 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 export default function MenuCard({ name, price, details, onPress }) {
+  const handlePress = () => {
+    if (onPress) {
+      onPress();
+    }
+  };
+
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`Add ${name} to order`}
-      onPress={onPress}
+      onPress={handlePress}
       style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
     >
       <View style={styles.topRow}>
