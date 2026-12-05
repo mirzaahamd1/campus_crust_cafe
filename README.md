@@ -1,4 +1,9 @@
 # Campus Crust Cafe
+**Name:** Muhammad Ahmad  
+**Roll No:** 242052  
+**Course:** Mobile Application Development  
+**Class:** BSCS (C1) Morning  
+**Submitted To:** Dr. Bushra
 
 CSI-513 Mobile Application Development — Assignment 1
 
@@ -13,7 +18,7 @@ npx expo start
 
 Press `a` for Android, `i` for iOS, or `w` for web. The menu screen is `app/index.js`; the reusable card is `components/MenuCard.js`.
 
-See `SUBMISSION.md` for the GitHub/hard-copy checklist, `VIVA-NOTES.md` for a short code explanation, and `screenshots/README.md` for the captured output states.
+
 
 ## Part B: Where Should the Cafe Keep Its Data?
 

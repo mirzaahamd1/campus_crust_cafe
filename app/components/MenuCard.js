@@ -9,8 +9,6 @@ export default function MenuCard({ name, price, details, onPress }) {
 
   return (
     <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`Add ${name} to order`}
       onPress={handlePress}
       style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
     >
